@@ -1,0 +1,20 @@
+[project]
+name = "chatbot-backend"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.10.0"
+dependencies = [
+    "fastapi>=0.120.4",
+    "httpx>=0.28.1",
+    "pydantic>=2.12.3",
+    "uvicorn>=0.38.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.5",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "pytest-mock>=3.14.0",
+    "httpx>=0.28.1",
+]

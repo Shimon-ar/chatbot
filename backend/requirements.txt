@@ -1,0 +1,12 @@
+# Production Dependencies
+fastapi>=0.120.4
+httpx>=0.28.1
+pydantic>=2.12.3
+uvicorn>=0.38.0
+
+# Development Dependencies (optional, for testing)
+# Uncomment if you want to install dev dependencies with pip
+# pytest>=8.3.5
+# pytest-asyncio>=0.24.0
+# pytest-cov>=6.0.0
+# pytest-mock>=3.14.0

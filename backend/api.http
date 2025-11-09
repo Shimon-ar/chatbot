@@ -1,0 +1,93 @@
+### Chatbot API - HTTP Requests
+### Base URL: http://localhost:8000
+
+###############################################
+# Health Check Endpoints
+###############################################
+
+### Get Root - Check if API is running
+GET http://localhost:8000/
+Accept: application/json
+
+### Get Health Status
+GET http://localhost:8000/health
+Accept: application/json
+
+###############################################
+# API Documentation
+###############################################
+
+### Get API Documentation (Swagger UI)
+GET http://localhost:8000/docs
+Accept: text/html
+
+### Get OpenAPI JSON Schema
+GET http://localhost:8000/openapi.json
+Accept: application/json
+
+###############################################
+# Chat Endpoints
+###############################################
+
+### POST /query - Send chat query (without session_id - new session)
+POST http://localhost:8000/query
+Content-Type: application/json
+
+{
+  "query": "Hello, who are you?"
+}
+
+### POST /query - Send chat query with session_id (continue conversation)
+# Replace the session_id with the one returned from the first request
+POST http://localhost:8000/query
+Content-Type: application/json
+
+{
+  "query": "What did I just ask you?",
+  "session_id": "3c34615c-02a0-4398-a15c-c4857d2d9f5b"
+}
+
+### POST /query - Example: Ask about a topic
+POST http://localhost:8000/query
+Content-Type: application/json
+
+{
+  "query": "Explain what is machine learning in simple terms"
+}
+
+### POST /query - Example: Multi-turn conversation
+POST http://localhost:8000/query
+Content-Type: application/json
+
+{
+  "query": "Can you give me an example?",
+  "session_id": "your-session-id-here"
+}
+
+###############################################
+# Response Format
+###############################################
+
+# The /query endpoint returns Server-Sent Events (SSE) with the following event types:
+#
+# 1. Session event (first event):
+#    data: {"type": "session", "session_id": "uuid-here"}
+#
+# 2. Content chunks (streaming response):
+#    data: {"type": "chunk", "content": "text"}
+#
+# 3. Completion event (last event):
+#    data: {"type": "done"}
+#
+# 4. Error event (if error occurs):
+#    data: {"type": "error", "message": "error message"}
+
+###############################################
+# Configuration
+###############################################
+
+# Model: gemma3:4b
+# Ollama URL: http://127.0.0.1:11434
+# Streaming: Enabled (SSE)
+# CORS: Allow all origins
+# Conversation History: In-memory sessions
